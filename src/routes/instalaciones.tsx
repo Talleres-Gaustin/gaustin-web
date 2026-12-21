@@ -10,6 +10,7 @@ import recambios from "@/assets/recambios.jpg.asset.json";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/lib/site";
+import { MapEmbed } from "@/components/site/MapEmbed";
 
 const title = "Instalaciones — Dos naves y 2.575 m² de taller en Fraga | Talleres Gaustin";
 const description =
@@ -115,13 +116,7 @@ function Instalaciones() {
             Cómo llegar
           </a>
         </div>
-        <iframe
-          title="Mapa de Talleres Gaustin en Fraga"
-          src={site.mapsEmbed}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-80 w-full rounded-lg border"
-        />
+        <MapEmbed className="h-80 w-full rounded-lg border" />
       </section>
 
       <CtaBand />

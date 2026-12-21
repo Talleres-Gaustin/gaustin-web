@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as CalidadRouteImport } from './routes/calidad'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as InstalacionesRouteImport } from './routes/instalaciones'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ServiciosRouteImport } from './routes/servicios'
@@ -22,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvisoLegalRoute = AvisoLegalRouteImport.update({
+  id: '/aviso-legal',
+  path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CalidadRoute = CalidadRouteImport.update({
   id: '/calidad',
   path: '/calidad',
@@ -30,6 +37,11 @@ const CalidadRoute = CalidadRouteImport.update({
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstalacionesRoute = InstalacionesRouteImport.update({
@@ -55,8 +67,10 @@ const TacografosRoute = TacografosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/calidad': typeof CalidadRoute
   '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/instalaciones': typeof InstalacionesRoute
   '/privacidad': typeof PrivacidadRoute
   '/servicios': typeof ServiciosRoute
@@ -64,8 +78,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/calidad': typeof CalidadRoute
   '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/instalaciones': typeof InstalacionesRoute
   '/privacidad': typeof PrivacidadRoute
   '/servicios': typeof ServiciosRoute
@@ -74,8 +90,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/calidad': typeof CalidadRoute
   '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/instalaciones': typeof InstalacionesRoute
   '/privacidad': typeof PrivacidadRoute
   '/servicios': typeof ServiciosRoute
@@ -85,8 +103,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aviso-legal'
     | '/calidad'
     | '/contacto'
+    | '/cookies'
     | '/instalaciones'
     | '/privacidad'
     | '/servicios'
@@ -94,8 +114,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aviso-legal'
     | '/calidad'
     | '/contacto'
+    | '/cookies'
     | '/instalaciones'
     | '/privacidad'
     | '/servicios'
@@ -103,8 +125,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/aviso-legal'
     | '/calidad'
     | '/contacto'
+    | '/cookies'
     | '/instalaciones'
     | '/privacidad'
     | '/servicios'
@@ -113,8 +137,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvisoLegalRoute: typeof AvisoLegalRoute
   CalidadRoute: typeof CalidadRoute
   ContactoRoute: typeof ContactoRoute
+  CookiesRoute: typeof CookiesRoute
   InstalacionesRoute: typeof InstalacionesRoute
   PrivacidadRoute: typeof PrivacidadRoute
   ServiciosRoute: typeof ServiciosRoute
@@ -130,6 +156,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aviso-legal': {
+      id: '/aviso-legal'
+      path: '/aviso-legal'
+      fullPath: '/aviso-legal'
+      preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calidad': {
       id: '/calidad'
       path: '/calidad'
@@ -142,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/contacto'
       fullPath: '/contacto'
       preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instalaciones': {
@@ -177,8 +217,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvisoLegalRoute: AvisoLegalRoute,
   CalidadRoute: CalidadRoute,
   ContactoRoute: ContactoRoute,
+  CookiesRoute: CookiesRoute,
   InstalacionesRoute: InstalacionesRoute,
   PrivacidadRoute: PrivacidadRoute,
   ServiciosRoute: ServiciosRoute,

@@ -35,3 +35,4 @@ use the editor.
 - The contact form writes through the `submitContact` server function, which stores with the public key under the insert-only policy on `contact_submissions`, then calls `notifyOwner`; no private key is needed to store. Why: the form must also work on Netlify, where Lovable's private keys do not exist.
 - `netlify.toml` configures the Netlify deploy; `/__l5e/*` assets are proxied there to the published Lovable site. Why: Netlify cannot serve Lovable CDN assets itself.
 - Photos and PDFs are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps binaries out of the repo.
+- Visitor consent is read and saved only through `src/lib/consent.ts` (banner in `CookieConsent.tsx`, defaults script first in `__root.tsx` head scripts); Google Maps loads only through `MapEmbed`. Why: one stored answer per purpose and no third-party cookies before the visitor asks.

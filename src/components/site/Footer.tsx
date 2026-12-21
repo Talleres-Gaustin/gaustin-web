@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+import { openCookieSettings } from "@/components/site/CookieConsent";
 import { navItems, site } from "@/lib/site";
 
 export function Footer() {
@@ -32,11 +33,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/privacidad" className="transition-colors hover:text-primary">
-                Privacidad
-              </Link>
-            </li>
           </ul>
         </nav>
         <div>
@@ -68,11 +64,37 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-ink-border">
-        <div className="container-site flex flex-col gap-2 py-5 text-sm text-ink-muted sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} {site.legalName}</span>
-          <a href={site.facebook} target="_blank" rel="noreferrer" className="hover:text-ink-foreground">
-            Facebook
-          </a>
+        <div className="container-site flex flex-col gap-3 py-5 text-sm text-ink-muted lg:flex-row lg:items-center lg:justify-between">
+          <span>
+            © {new Date().getFullYear()} {site.legalName} · CIF {site.cif}
+          </span>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li>
+              <Link to="/aviso-legal" className="hover:text-ink-foreground">
+                Aviso legal
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacidad" className="hover:text-ink-foreground">
+                Privacidad
+              </Link>
+            </li>
+            <li>
+              <Link to="/cookies" className="hover:text-ink-foreground">
+                Cookies
+              </Link>
+            </li>
+            <li>
+              <button type="button" onClick={openCookieSettings} className="hover:text-ink-foreground">
+                Configuración de cookies
+              </button>
+            </li>
+            <li>
+              <a href={site.facebook} target="_blank" rel="noreferrer" className="hover:text-ink-foreground">
+                Facebook
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

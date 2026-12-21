@@ -11,7 +11,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import consentDefaults from "../lib/consent-defaults.js?raw";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CookieConsent, openCookieSettings } from "@/components/site/CookieConsent";
 import { Footer, MobileActionBar } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 
@@ -70,6 +72,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Volver al inicio
           </a>
         </div>
+        <button
+          type="button"
+          onClick={openCookieSettings}
+          className="mt-6 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          Configuración de cookies
+        </button>
       </div>
     </div>
   );
@@ -97,6 +106,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "es_ES" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Consent defaults must stay the first script, ahead of any tag.
+    scripts: [{ children: consentDefaults }],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -121,7 +132,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="site-content">{children}</div>
+        <CookieConsent />
         <Scripts />
       </body>
     </html>

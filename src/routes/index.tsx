@@ -17,6 +17,7 @@ import hero from "@/assets/hero-taller.jpg.asset.json";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { MapEmbed } from "@/components/site/MapEmbed";
 
 const title = "Talleres Gaustin — Taller de camiones y Renault Trucks en Fraga";
 const description =
@@ -288,13 +289,7 @@ function Index() {
               .
             </p>
             <div className="mt-8 overflow-hidden rounded-lg border bg-card">
-              <iframe
-                title="Mapa de Talleres Gaustin en Fraga"
-                src={site.mapsEmbed}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0"
-              />
+              <MapEmbed className="h-64 w-full border-0" />
               <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-start gap-3">
                   <MapPin className="mt-1 size-5 shrink-0 text-primary" aria-hidden />

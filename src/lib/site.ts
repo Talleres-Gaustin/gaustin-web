@@ -1,6 +1,8 @@
 export const site = {
   name: "Talleres Gaustin",
   legalName: "Talleres Gaustin, S.L.",
+  cif: "B22020291",
+  domain: "talleresgaustin.com",
   phoneDisplay: "974 470 735",
   phoneHref: "tel:+34974470735",
   email: "administracion@talleresgaustin.com",

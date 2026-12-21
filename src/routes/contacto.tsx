@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/lib/site";
+import { MapEmbed } from "@/components/site/MapEmbed";
 
 const title = "Contacto y cita previa — Talleres Gaustin, Fraga (Huesca)";
 const description =
@@ -72,13 +73,7 @@ function Contacto() {
               </div>
             </li>
           </ul>
-          <iframe
-            title="Mapa de Talleres Gaustin en Fraga"
-            src={site.mapsEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="mt-8 h-72 w-full rounded-lg border"
-          />
+          <MapEmbed className="mt-8 h-72 w-full rounded-lg border" />
         </div>
         <ContactForm />
       </section>
