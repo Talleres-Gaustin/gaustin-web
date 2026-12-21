@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 
 - Site content (phone, address, nav, service list) lives in `src/lib/site.ts`; pages read it from there. Why: one place to update business details.
-- The contact form writes through the `submitContact` server function (stores in `contact_submissions`, then `notifyOwner`); the browser never inserts directly. Why: the table has no public access.
+- The contact form writes through the `submitContact` server function, which stores with the public key under the insert-only policy on `contact_submissions`, then calls `notifyOwner`; no private key is needed to store. Why: the form must also work on Netlify, where Lovable's private keys do not exist.
+- `netlify.toml` configures the Netlify deploy; `/__l5e/*` assets are proxied there to the published Lovable site. Why: Netlify cannot serve Lovable CDN assets itself.
 - Photos and PDFs are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps binaries out of the repo.

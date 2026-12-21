@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { notifyOwner } from "@lovable.dev/email-js";
 
+import { storeSubmission } from "./contact.server";
 import { contactSchema } from "./contact.schema";
 
 export const submitContact = createServerFn({ method: "POST" })
@@ -8,14 +9,8 @@ export const submitContact = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { name, phone, email, company, service, message, trap } = data;
     const id = crypto.randomUUID();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("contact_submissions")
-      .insert({ id, name, phone, email, company, service, message });
-    if (error) {
-      console.error("contact_submissions insert failed", error.message);
-      return { ok: false as const };
-    }
+    const stored = await storeSubmission({ id, name, phone, email, company, service, message });
+    if (!stored) return { ok: false as const };
     if (trap) return { ok: true as const }; // a bot: stored, not emailed
 
     const text = [
