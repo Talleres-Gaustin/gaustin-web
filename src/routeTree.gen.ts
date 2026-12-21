@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalidadRouteImport } from './routes/calidad'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as InstalacionesRouteImport } from './routes/instalaciones'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as TacografosRouteImport } from './routes/tacografos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalidadRoute = CalidadRouteImport.update({
+  id: '/calidad',
+  path: '/calidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstalacionesRoute = InstalacionesRouteImport.update({
+  id: '/instalaciones',
+  path: '/instalaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TacografosRoute = TacografosRouteImport.update({
+  id: '/tacografos',
+  path: '/tacografos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calidad': typeof CalidadRoute
+  '/contacto': typeof ContactoRoute
+  '/instalaciones': typeof InstalacionesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/servicios': typeof ServiciosRoute
+  '/tacografos': typeof TacografosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calidad': typeof CalidadRoute
+  '/contacto': typeof ContactoRoute
+  '/instalaciones': typeof InstalacionesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/servicios': typeof ServiciosRoute
+  '/tacografos': typeof TacografosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calidad': typeof CalidadRoute
+  '/contacto': typeof ContactoRoute
+  '/instalaciones': typeof InstalacionesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/servicios': typeof ServiciosRoute
+  '/tacografos': typeof TacografosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calidad'
+    | '/contacto'
+    | '/instalaciones'
+    | '/privacidad'
+    | '/servicios'
+    | '/tacografos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calidad'
+    | '/contacto'
+    | '/instalaciones'
+    | '/privacidad'
+    | '/servicios'
+    | '/tacografos'
+  id:
+    | '__root__'
+    | '/'
+    | '/calidad'
+    | '/contacto'
+    | '/instalaciones'
+    | '/privacidad'
+    | '/servicios'
+    | '/tacografos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalidadRoute: typeof CalidadRoute
+  ContactoRoute: typeof ContactoRoute
+  InstalacionesRoute: typeof InstalacionesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  ServiciosRoute: typeof ServiciosRoute
+  TacografosRoute: typeof TacografosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calidad': {
+      id: '/calidad'
+      path: '/calidad'
+      fullPath: '/calidad'
+      preLoaderRoute: typeof CalidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instalaciones': {
+      id: '/instalaciones'
+      path: '/instalaciones'
+      fullPath: '/instalaciones'
+      preLoaderRoute: typeof InstalacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tacografos': {
+      id: '/tacografos'
+      path: '/tacografos'
+      fullPath: '/tacografos'
+      preLoaderRoute: typeof TacografosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalidadRoute: CalidadRoute,
+  ContactoRoute: ContactoRoute,
+  InstalacionesRoute: InstalacionesRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  ServiciosRoute: ServiciosRoute,
+  TacografosRoute: TacografosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

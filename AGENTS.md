@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site content (phone, address, nav, service list) lives in `src/lib/site.ts`; pages read it from there. Why: one place to update business details.
+- The contact form writes through the `submitContact` server function (stores in `contact_submissions`, then `notifyOwner`); the browser never inserts directly. Why: the table has no public access.
+- Photos and PDFs are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps binaries out of the repo.
