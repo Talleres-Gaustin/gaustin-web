@@ -17,7 +17,7 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-sm text-ink-muted">
-            Punto de Servicio Renault Trucks en Fraga. Más de 30 años reparando vehículos
+            Taller oficial Renault Trucks en Fraga. Más de 30 años reparando vehículos
             industriales, remolques y tacógrafos.
           </p>
         </div>

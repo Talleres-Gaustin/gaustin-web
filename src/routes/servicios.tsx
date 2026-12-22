@@ -11,9 +11,9 @@ import multimarca from "@/assets/nave-multimarca.jpg.asset.json";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 
-const title = "Servicios — Talleres Gaustin, taller de vehículos industriales en Fraga";
+const title = "Servicios — Talleres Gaustin, taller oficial Renault Trucks en Fraga";
 const description =
-  "Servicio Renault Trucks, reparación multimarca, remolques Leciñena y BPW, diagnosis WABCO, tacógrafos y asistencia en carretera en Fraga (Huesca).";
+  "Taller oficial Renault Trucks, reparación de otras marcas, remolques Leciñena y BPW, diagnosis WABCO, tacógrafos y asistencia en carretera en Fraga (Huesca).";
 
 export const Route = createFileRoute("/servicios")({
   head: () => ({
@@ -41,10 +41,10 @@ const blocks: {
 }[] = [
   {
     id: "renault-trucks",
-    eyebrow: "Servicio oficial",
-    title: "Punto de Servicio Renault Trucks",
+    eyebrow: "Taller oficial de la marca",
+    title: "Taller oficial Renault Trucks",
     paragraphs: [
-      "Dentro de la Red Renault Trucks España, por sus instalaciones y ubicación, Talleres Gaustin es un punto importante en el conjunto de talleres reparadores.",
+      "Talleres Gaustin es taller oficial de la Red Renault Trucks España (Punto de Servicio de la marca). Por sus instalaciones y su ubicación junto a la A-2 y la AP-2, es una parada de referencia dentro de la red.",
       "La formación continua y la renovación de equipos nos permiten ofrecer un servicio con las máximas garantías, superando los controles de calidad de la marca.",
     ],
     points: [
@@ -60,7 +60,7 @@ const blocks: {
   {
     id: "multimarca",
     eyebrow: "Todas las marcas",
-    title: "Reparación multimarca y remolques",
+    title: "Otras marcas y remolques",
     paragraphs: [
       "Somos taller oficial Leciñena y BPW, con todas las garantías en la reparación de remolques y semirremolques.",
       "Como servicio WABCO contamos con la herramienta de diagnosis Wabco Easy, que garantiza fiabilidad en las reparaciones de todo tipo de vehículos industriales.",

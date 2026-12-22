@@ -19,9 +19,9 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { MapEmbed } from "@/components/site/MapEmbed";
 
-const title = "Talleres Gaustin — Taller de camiones y Renault Trucks en Fraga";
+const title = "Talleres Gaustin — Taller oficial Renault Trucks en Fraga";
 const description =
-  "Punto de Servicio Renault Trucks en Fraga (Huesca). Reparación multimarca de camiones, remolques, tacógrafos y asistencia en carretera. Más de 30 años de experiencia.";
+  "Taller oficial Renault Trucks en Fraga (Huesca). También reparamos camiones de otras marcas, remolques y tacógrafos, con asistencia en carretera. Más de 30 años de experiencia.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,12 +69,12 @@ const brands = ["Renault Trucks", "Stoneridge", "VDO", "Leciñena", "BPW", "WABC
 const services = [
   {
     icon: Truck,
-    title: "Renault Trucks",
-    text: "Punto de Servicio de la red Renault Trucks España, con nave propia, formación continua y equipos renovados.",
+    title: "Taller oficial Renault Trucks",
+    text: "Somos taller oficial de la red Renault Trucks España, con nave propia, recambio original, formación de la marca y equipos renovados.",
   },
   {
     icon: Wrench,
-    title: "Reparación multimarca",
+    title: "Otras marcas",
     text: "Vehículo industrial y gama ligera de cualquier marca, con diagnosis WABCO y amplio recambio.",
   },
   {
@@ -106,7 +106,7 @@ const reasons = [
   },
   {
     title: "Dos naves, una para cada necesidad",
-    text: "1.250 m² dedicados a Renault Trucks y 1.325 m² para multimarca, remolques y tacógrafos.",
+    text: "1.250 m² de taller oficial Renault Trucks y 1.325 m² para otras marcas, remolques y tacógrafos.",
   },
   {
     title: "Técnicos en formación continua",
@@ -132,7 +132,7 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/10" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-ink to-transparent" aria-hidden />
         <div className="container-site pb-14 pt-20 md:pb-20 md:pt-32">
-          <p className="eyebrow">Punto de Servicio Renault Trucks · Fraga (Huesca)</p>
+          <p className="eyebrow">Taller oficial Renault Trucks · Fraga (Huesca)</p>
           <h1 className="mt-4 max-w-3xl text-6xl sm:text-7xl lg:text-8xl">
             Tu camión, de vuelta a la <span className="text-primary">carretera</span>
           </h1>
@@ -176,7 +176,7 @@ function Index() {
       </section>
 
       {/* Brands */}
-      <section className="border-b bg-card" aria-label="Marcas con servicio oficial o autorizado">
+      <section className="border-b bg-card" aria-label="Marcas de las que somos servicio oficial o autorizado">
         <div className="container-site flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
           <p className="shrink-0 text-sm uppercase tracking-widest text-muted-foreground">
             Servicio oficial y autorizado
@@ -250,7 +250,7 @@ function Index() {
       <section className="container-site grid gap-12 py-20 md:grid-cols-2 md:py-28">
         <div>
           <p className="eyebrow">Por qué Gaustin</p>
-          <h2 className="mt-3 text-5xl md:text-6xl">Un taller que responde como un servicio oficial</h2>
+          <h2 className="mt-3 text-5xl md:text-6xl">Taller oficial Renault Trucks, con trato cercano</h2>
           <img
             src={fachada.url}
             alt="Fachada de las instalaciones de Talleres Gaustin en Fraga"

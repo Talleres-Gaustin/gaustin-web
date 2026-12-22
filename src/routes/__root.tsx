@@ -89,18 +89,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Talleres Gaustin — Taller de camiones en Fraga" },
+      { title: "Talleres Gaustin — Taller oficial Renault Trucks en Fraga" },
       {
         name: "description",
         content:
-          "Punto de Servicio Renault Trucks en Fraga (Huesca): reparación de camiones, remolques y tacógrafos.",
+          "Taller oficial Renault Trucks en Fraga (Huesca): reparación de camiones, remolques y tacógrafos.",
       },
       { name: "author", content: "Talleres Gaustin, S.L." },
-      { property: "og:title", content: "Talleres Gaustin — Taller de camiones en Fraga" },
+      { property: "og:title", content: "Talleres Gaustin — Taller oficial Renault Trucks en Fraga" },
       {
         property: "og:description",
         content:
-          "Punto de Servicio Renault Trucks en Fraga (Huesca): reparación de camiones, remolques y tacógrafos.",
+          "Taller oficial Renault Trucks en Fraga (Huesca): reparación de camiones, remolques y tacógrafos.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_ES" },

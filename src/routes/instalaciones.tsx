@@ -34,7 +34,7 @@ const naves = [
   {
     name: "Nave Renault Trucks",
     size: "1.250 m²",
-    text: "Dedicada fundamentalmente a la reparación del vehículo industrial de la marca Renault Trucks, con toda la maquinaria y el recambio necesarios.",
+    text: "Nuestra nave de taller oficial Renault Trucks, dedicada a los vehículos de la marca, con la maquinaria y el recambio específicos.",
     points: ["3 fosos", "Frenómetro y puente grúa", "Estación pre-ITV", "Comprobador de dirección y de holguras"],
     photos: [
       { url: renault.url, alt: "Exterior de la nave Renault Trucks" },

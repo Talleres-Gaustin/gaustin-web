@@ -17,7 +17,7 @@ export function Header() {
             <MapPin className="size-3.5 text-primary" aria-hidden />
             {site.addressLine} · {site.city} · Junto a la AP-2 y la A-2
           </span>
-          <span>Punto de Servicio Renault Trucks</span>
+          <span>Taller oficial Renault Trucks</span>
         </div>
       </div>
       <div className="container-site flex h-16 items-center justify-between gap-4">
