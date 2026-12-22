@@ -11,25 +11,26 @@ import {
   Wrench,
 } from "lucide-react";
 
-import fachada from "@/assets/fachada-talleres-gaustin.jpg.asset.json";
-import furgoneta from "@/assets/furgoneta-asistencia.jpg.asset.json";
-import hero from "@/assets/hero-taller.jpg.asset.json";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { MapEmbed } from "@/components/site/MapEmbed";
+import { photos, shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Talleres Gaustin — Taller oficial Renault Trucks en Fraga";
 const description =
   "Taller oficial Renault Trucks en Fraga (Huesca). También reparamos camiones de otras marcas, remolques y tacógrafos, con asistencia en carretera. Más de 30 años de experiencia.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -124,13 +125,21 @@ function Index() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
         <img
-          src={hero.url}
+          src={photos.hero}
           alt="Mecánico revisando un camión rojo en el foso de un taller"
           fetchPriority="high"
+          width={1792}
+          height={1008}
           className="absolute inset-0 -z-10 size-full object-cover object-[70%_center]"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/10" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-ink to-transparent" aria-hidden />
+        <div
+          className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/10"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-ink to-transparent"
+          aria-hidden
+        />
         <div className="container-site pb-14 pt-20 md:pb-20 md:pt-32">
           <p className="eyebrow">Taller oficial Renault Trucks · Fraga (Huesca)</p>
           <h1 className="mt-4 max-w-3xl text-6xl sm:text-7xl lg:text-8xl">
@@ -176,14 +185,20 @@ function Index() {
       </section>
 
       {/* Brands */}
-      <section className="border-b bg-card" aria-label="Marcas de las que somos servicio oficial o autorizado">
+      <section
+        className="border-b bg-card"
+        aria-label="Marcas de las que somos servicio oficial o autorizado"
+      >
         <div className="container-site flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
           <p className="shrink-0 text-sm uppercase tracking-widest text-muted-foreground">
             Servicio oficial y autorizado
           </p>
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {brands.map((brand) => (
-              <li key={brand} className="font-display text-2xl font-semibold uppercase tracking-wide">
+              <li
+                key={brand}
+                className="font-display text-2xl font-semibold uppercase tracking-wide"
+              >
                 {brand}
               </li>
             ))}
@@ -196,7 +211,9 @@ function Index() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Servicios</p>
-            <h2 className="mt-3 max-w-2xl text-5xl md:text-6xl">Todo lo que tu flota necesita en un solo taller</h2>
+            <h2 className="mt-3 max-w-2xl text-5xl md:text-6xl">
+              Todo lo que tu flota necesita en un solo taller
+            </h2>
           </div>
           <Link
             to="/servicios"
@@ -207,10 +224,15 @@ function Index() {
         </div>
         <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <li key={service.title} className="group bg-card p-8 transition-colors hover:bg-ink hover:text-ink-foreground">
+            <li
+              key={service.title}
+              className="group bg-card p-8 transition-colors hover:bg-ink hover:text-ink-foreground"
+            >
               <service.icon className="size-9 text-primary" strokeWidth={1.6} aria-hidden />
               <h3 className="mt-6 text-3xl">{service.title}</h3>
-              <p className="mt-3 text-muted-foreground group-hover:text-ink-muted">{service.text}</p>
+              <p className="mt-3 text-muted-foreground group-hover:text-ink-muted">
+                {service.text}
+              </p>
             </li>
           ))}
         </ul>
@@ -226,7 +248,10 @@ function Index() {
               Disponemos de dos vehículos de asistencia equipados al completo para solucionar las
               averías que dejan el camión paralizado, sin posibilidad de llegar al taller.
             </p>
-            <Button asChild className="mt-8 h-14 px-7 font-display text-xl uppercase tracking-wider">
+            <Button
+              asChild
+              className="mt-8 h-14 px-7 font-display text-xl uppercase tracking-wider"
+            >
               <a href={site.phoneHref}>
                 <Phone aria-hidden /> {site.phoneDisplay}
               </a>
@@ -234,7 +259,7 @@ function Index() {
           </div>
           <figure className="relative mx-auto w-full max-w-md">
             <img
-              src={furgoneta.url}
+              src={photos.furgoneta}
               alt="Furgoneta de asistencia en carretera de Talleres Gaustin"
               width={400}
               height={300}
@@ -250,9 +275,11 @@ function Index() {
       <section className="container-site grid gap-12 py-20 md:grid-cols-2 md:py-28">
         <div>
           <p className="eyebrow">Por qué Gaustin</p>
-          <h2 className="mt-3 text-5xl md:text-6xl">Taller oficial Renault Trucks, con trato cercano</h2>
+          <h2 className="mt-3 text-5xl md:text-6xl">
+            Taller oficial Renault Trucks, con trato cercano
+          </h2>
           <img
-            src={fachada.url}
+            src={photos.fachada}
             alt="Fachada de las instalaciones de Talleres Gaustin en Fraga"
             width={1024}
             height={576}
@@ -283,7 +310,10 @@ function Index() {
             <h2 className="mt-3 text-5xl md:text-6xl">Cuéntanos qué necesitas</h2>
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
               Déjanos tus datos y el servicio que buscas. También puedes llamarnos directamente al{" "}
-              <a href={site.phoneHref} className="font-semibold text-foreground underline underline-offset-4">
+              <a
+                href={site.phoneHref}
+                className="font-semibold text-foreground underline underline-offset-4"
+              >
                 {site.phoneDisplay}
               </a>
               .

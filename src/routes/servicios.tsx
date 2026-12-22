@@ -1,27 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
-import entrega2 from "@/assets/entrega-renault-t-2.jpg.asset.json";
-import entrega from "@/assets/entrega-renault-t.jpg.asset.json";
-import foso from "@/assets/foso-taller.jpg.asset.json";
-import frontal from "@/assets/furgoneta-asistencia-frontal.jpg.asset.json";
-import interior from "@/assets/furgoneta-asistencia-interior.jpg.asset.json";
-import furgoneta from "@/assets/furgoneta-asistencia.jpg.asset.json";
-import multimarca from "@/assets/nave-multimarca.jpg.asset.json";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
+import { photos, shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Servicios — Talleres Gaustin, taller oficial Renault Trucks en Fraga";
 const description =
   "Taller oficial Renault Trucks, reparación de otras marcas, remolques Leciñena y BPW, diagnosis WABCO, tacógrafos y asistencia en carretera en Fraga (Huesca).";
 
 export const Route = createFileRoute("/servicios")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -53,8 +50,8 @@ const blocks: {
       "Recambio y maquinaria específicos de la marca",
     ],
     photos: [
-      { url: entrega.url, alt: "Renault Trucks Gama T entregado en las instalaciones" },
-      { url: entrega2.url, alt: "Cabeza tractora Renault Trucks en el taller" },
+      { url: photos.entrega, alt: "Renault Trucks Gama T entregado en las instalaciones" },
+      { url: photos.entrega2, alt: "Cabeza tractora Renault Trucks en el taller" },
     ],
   },
   {
@@ -72,8 +69,8 @@ const blocks: {
       "Estación pre-ITV, frenómetro y comprobador de holguras",
     ],
     photos: [
-      { url: multimarca.url, alt: "Interior de la nave multimarca" },
-      { url: foso.url, alt: "Zona de fosos y frenómetro del taller" },
+      { url: photos.naveOtrasMarcas, alt: "Interior de la nave multimarca" },
+      { url: photos.foso, alt: "Zona de fosos y frenómetro del taller" },
     ],
   },
   {
@@ -89,9 +86,9 @@ const blocks: {
       "Intervención en el punto de la avería",
     ],
     photos: [
-      { url: furgoneta.url, alt: "Furgoneta de asistencia en carretera" },
-      { url: frontal.url, alt: "Vista frontal del vehículo de asistencia" },
-      { url: interior.url, alt: "Interior equipado del vehículo de asistencia" },
+      { url: photos.furgoneta, alt: "Furgoneta de asistencia en carretera" },
+      { url: photos.furgonetaFrontal, alt: "Vista frontal del vehículo de asistencia" },
+      { url: photos.furgonetaInterior, alt: "Interior equipado del vehículo de asistencia" },
     ],
   },
 ];
@@ -105,7 +102,11 @@ function Servicios() {
       </PageHero>
 
       {blocks.map((block, index) => (
-        <section key={block.id} id={block.id} className={index % 2 === 1 ? "border-y bg-secondary" : ""}>
+        <section
+          key={block.id}
+          id={block.id}
+          className={index % 2 === 1 ? "border-y bg-secondary" : ""}
+        >
           <div className="container-site grid gap-12 py-20 md:grid-cols-2 md:py-24">
             <div>
               <p className="eyebrow">{block.eyebrow}</p>
@@ -147,7 +148,8 @@ function Servicios() {
             <p className="eyebrow">Tacógrafos</p>
             <h2 className="mt-3 text-4xl md:text-5xl">Analógico, digital e inteligente</h2>
             <p className="mt-3 max-w-xl text-ink-muted">
-              Servicio autorizado Stoneridge y VDO: revisiones periódicas, sustituciones y descargas.
+              Servicio autorizado Stoneridge y VDO: revisiones periódicas, sustituciones y
+              descargas.
             </p>
           </div>
           <Link

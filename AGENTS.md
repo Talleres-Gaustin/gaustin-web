@@ -33,6 +33,7 @@ use the editor.
 
 - Site content (phone, address, nav, service list) lives in `src/lib/site.ts`; pages read it from there. Why: one place to update business details.
 - The contact form writes through the `submitContact` server function, which stores with the public key under the insert-only policy on `contact_submissions`, then calls `notifyOwner`; no private key is needed to store. Why: the form must also work on Netlify, where Lovable's private keys do not exist.
-- `netlify.toml` configures the Netlify deploy; `/__l5e/*` assets are proxied there to the published Lovable site. Why: Netlify cannot serve Lovable CDN assets itself.
-- Photos and PDFs are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps binaries out of the repo.
+- `netlify.toml` configures the Netlify deploy and proxies nothing to Lovable. Why: the site must run complete on its own hosting.
+- Photos (WebP) live in `public/images/` and PDFs in `public/documentos/`, with their paths listed in `src/lib/media.ts`; do not add `lovable-assets` pointers for site media. Why: the owner wants every file served by the site's own hosting.
+- Link-preview images go through `shareImageMeta` with the origin from the `loadSiteOrigin` route loader, on leaf routes only. Why: previews need absolute URLs and the final domain is not fixed in code.
 - Visitor consent is read and saved only through `src/lib/consent.ts` (banner in `CookieConsent.tsx`, defaults script first in `__root.tsx` head scripts); Google Maps loads only through `MapEmbed`. Why: one stored answer per purpose and no third-party cookies before the visitor asks.

@@ -5,10 +5,3 @@
 
 [build.environment]
   NODE_VERSION = "22"
-
-# Las fotos y los PDF se sirven desde Lovable: Netlify los pide allí.
-[[redirects]]
-  from = "/__l5e/*"
-  to = "https://gaustin-workshop-welcome.lovable.app/__l5e/:splat"
-  status = 200
-  force = true

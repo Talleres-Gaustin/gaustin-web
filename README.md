@@ -1,24 +1,22 @@
-# Gaustin Workshop Welcome
+# Talleres Gaustin
 
-https://www.talleresgaustin.com/wordpress/ revisa esta pagina web entera y hazla mucho mas moderna, mas profesional y con mas capacidad de captar clientes
+Web de Talleres Gaustin, S.L., taller oficial Renault Trucks en Fraga (Huesca).
 
-This project was built with [Lovable](https://lovable.dev).
+## Contenido
 
-## Build with Lovable
+- Los datos de la empresa (teléfono, dirección, menú) están en `src/lib/site.ts`.
+- Las fotos están en `public/images/` (formato WebP) y los PDF en `public/documentos/`; sus rutas se listan en `src/lib/media.ts`.
+- Las tareas pendientes están en `roadmap.md`.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/02afe09f-c4c0-437e-869f-522bed032c25).
+## Desarrollo
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Hace falta Node.js 22 y npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Despliegue
+
+`netlify.toml` contiene la configuración para Netlify (`npm run build`).

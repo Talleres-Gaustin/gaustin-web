@@ -1,28 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
-import entrada from "@/assets/entrada-talleres-gaustin.jpg.asset.json";
-import foso from "@/assets/foso-taller.jpg.asset.json";
-import exterior from "@/assets/nave-multimarca-exterior.jpg.asset.json";
-import multimarca from "@/assets/nave-multimarca.jpg.asset.json";
-import renault from "@/assets/nave-renault-trucks.jpg.asset.json";
-import recambios from "@/assets/recambios.jpg.asset.json";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/lib/site";
 import { MapEmbed } from "@/components/site/MapEmbed";
+import { photos, shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Instalaciones — Dos naves y 2.575 m² de taller en Fraga | Talleres Gaustin";
 const description =
   "Nave Renault Trucks de 1.250 m² con 3 fosos, frenómetro y puente grúa, y nave multimarca de 1.325 m². En la N-II km 437, junto a la A-2 y la AP-2.";
 
 export const Route = createFileRoute("/instalaciones")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,11 +33,16 @@ const naves = [
     name: "Nave Renault Trucks",
     size: "1.250 m²",
     text: "Nuestra nave de taller oficial Renault Trucks, dedicada a los vehículos de la marca, con la maquinaria y el recambio específicos.",
-    points: ["3 fosos", "Frenómetro y puente grúa", "Estación pre-ITV", "Comprobador de dirección y de holguras"],
+    points: [
+      "3 fosos",
+      "Frenómetro y puente grúa",
+      "Estación pre-ITV",
+      "Comprobador de dirección y de holguras",
+    ],
     photos: [
-      { url: renault.url, alt: "Exterior de la nave Renault Trucks" },
-      { url: foso.url, alt: "Fosos y frenómetro de la nave Renault Trucks" },
-      { url: recambios.url, alt: "Mostrador de recambios" },
+      { url: photos.naveRenault, alt: "Exterior de la nave Renault Trucks" },
+      { url: photos.foso, alt: "Fosos y frenómetro de la nave Renault Trucks" },
+      { url: photos.recambios, alt: "Mostrador de recambios" },
     ],
   },
   {
@@ -52,9 +55,9 @@ const naves = [
       "Zona de instalación y verificación de tacógrafos Stoneridge y VDO",
     ],
     photos: [
-      { url: exterior.url, alt: "Exterior de la nave multimarca" },
-      { url: multimarca.url, alt: "Interior de la nave multimarca" },
-      { url: entrada.url, alt: "Entrada principal de Talleres Gaustin" },
+      { url: photos.naveOtrasMarcasExterior, alt: "Exterior de la nave multimarca" },
+      { url: photos.naveOtrasMarcas, alt: "Interior de la nave multimarca" },
+      { url: photos.entrada, alt: "Entrada principal de Talleres Gaustin" },
     ],
   },
 ];
@@ -71,7 +74,9 @@ function Instalaciones() {
         <section key={nave.name} className={index % 2 === 1 ? "border-y bg-secondary" : ""}>
           <div className="container-site grid gap-12 py-20 md:grid-cols-2 md:py-24">
             <div>
-              <p className="font-display text-7xl font-bold leading-none text-primary">{nave.size}</p>
+              <p className="font-display text-7xl font-bold leading-none text-primary">
+                {nave.size}
+              </p>
               <h2 className="mt-4 text-4xl md:text-5xl">{nave.name}</h2>
               <p className="mt-5 text-lg text-muted-foreground">{nave.text}</p>
               <ul className="mt-7 space-y-3">

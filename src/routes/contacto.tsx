@@ -5,18 +5,22 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/lib/site";
 import { MapEmbed } from "@/components/site/MapEmbed";
+import { shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Contacto y cita previa — Talleres Gaustin, Fraga (Huesca)";
 const description =
   "Pide cita en Talleres Gaustin: teléfono 974 470 735, N-II km 437, Fraga (Huesca). Junto a la A-2 y la AP-2, a 25 km de Lleida.";
 
 export const Route = createFileRoute("/contacto")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -38,7 +42,10 @@ function Contacto() {
               <Phone className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
               <div>
                 <p className="text-sm uppercase tracking-widest text-muted-foreground">Teléfono</p>
-                <a href={site.phoneHref} className="font-display text-4xl font-bold hover:text-primary">
+                <a
+                  href={site.phoneHref}
+                  className="font-display text-4xl font-bold hover:text-primary"
+                >
                   {site.phoneDisplay}
                 </a>
               </div>
@@ -47,7 +54,10 @@ function Contacto() {
               <Mail className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
               <div className="min-w-0">
                 <p className="text-sm uppercase tracking-widest text-muted-foreground">Correo</p>
-                <a href={`mailto:${site.email}`} className="break-all text-lg font-medium hover:text-primary">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="break-all text-lg font-medium hover:text-primary"
+                >
                   {site.email}
                 </a>
               </div>

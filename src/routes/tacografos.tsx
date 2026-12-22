@@ -4,18 +4,22 @@ import { Check } from "lucide-react";
 import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/lib/site";
+import { shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Tacógrafos en Fraga — Servicio autorizado Stoneridge y VDO | Talleres Gaustin";
 const description =
   "Instalación, revisión y sustitución de tacógrafos analógicos, digitales e inteligentes de segunda generación. Servicio autorizado Stoneridge y VDO en Fraga (Huesca).";
 
 export const Route = createFileRoute("/tacografos")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -63,7 +67,10 @@ const grants = [
 function Tacografos() {
   return (
     <>
-      <PageHero eyebrow="Servicio autorizado Stoneridge y VDO" title="Tacógrafos al día, sin sorpresas en la inspección">
+      <PageHero
+        eyebrow="Servicio autorizado Stoneridge y VDO"
+        title="Tacógrafos al día, sin sorpresas en la inspección"
+      >
         Revisiones periódicas, sustituciones y solución de cualquier incidencia en tacógrafos
         analógicos, digitales e inteligentes.
       </PageHero>
@@ -72,15 +79,18 @@ function Tacografos() {
         <ul className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
           {types.map((type) => (
             <li key={type.name} className="bg-card p-8">
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">{type.brands}</p>
+              <p className="text-sm uppercase tracking-widest text-muted-foreground">
+                {type.brands}
+              </p>
               <h2 className="mt-3 text-4xl">{type.name}</h2>
               <p className="mt-4 text-muted-foreground">{type.text}</p>
             </li>
           ))}
         </ul>
         <p className="mt-8 max-w-3xl text-lg text-muted-foreground">
-          Realizamos también las descargas periódicas de tacógrafo digital y tarjetas de conductor, y
-          ponemos a tu disposición los productos necesarios para llevar el control que la ley exige.
+          Realizamos también las descargas periódicas de tacógrafo digital y tarjetas de conductor,
+          y ponemos a tu disposición los productos necesarios para llevar el control que la ley
+          exige.
         </p>
       </section>
 
@@ -88,7 +98,9 @@ function Tacografos() {
         <div className="container-site grid gap-12 py-20 lg:grid-cols-2 md:py-24">
           <div>
             <p className="eyebrow">Sustitución de tacógrafo</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">Cambio a tacógrafo inteligente de segunda generación</h2>
+            <h2 className="mt-3 text-4xl md:text-5xl">
+              Cambio a tacógrafo inteligente de segunda generación
+            </h2>
             <p className="mt-5 text-lg text-muted-foreground">
               Los vehículos de transporte internacional con tacógrafo analógico o digital anterior a
               junio de 2019 debían sustituirlo antes del 31/12/2024, y los de tacógrafo inteligente
@@ -145,7 +157,10 @@ function Tacografos() {
           <h2 className="mt-3 text-4xl md:text-5xl">Reserva la revisión de tu tacógrafo</h2>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">
             Indícanos el vehículo y el tipo de tacógrafo, o llámanos al{" "}
-            <a href={site.phoneHref} className="font-semibold text-foreground underline underline-offset-4">
+            <a
+              href={site.phoneHref}
+              className="font-semibold text-foreground underline underline-offset-4"
+            >
               {site.phoneDisplay}
             </a>
             .

@@ -1,22 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 
-import certificados from "@/assets/certificados-iso-9001-une-66102.pdf.asset.json";
-import politica from "@/assets/politica-calidad.pdf.asset.json";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
+import { documents, shareImageMeta } from "@/lib/media";
+import { loadSiteOrigin } from "@/lib/origin.functions";
 
 const title = "Calidad certificada ISO 9001 y UNE 66102 — Talleres Gaustin";
 const description =
   "Talleres Gaustin trabaja bajo las certificaciones UNE-EN ISO 9001:2015 y UNE 66102. Consulta nuestra política de calidad y los certificados.";
 
 export const Route = createFileRoute("/calidad")({
-  head: () => ({
+  loader: () => loadSiteOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...shareImageMeta(loaderData),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,8 +27,12 @@ export const Route = createFileRoute("/calidad")({
 });
 
 const docs = [
-  { name: "Política de Calidad", detail: "Documento PDF", url: politica.url },
-  { name: "Certificados ISO 2025-2028", detail: "UNE-EN ISO 9001:2015 y UNE 66102 · PDF", url: certificados.url },
+  { name: "Política de Calidad", detail: "Documento PDF", url: documents.politicaCalidad },
+  {
+    name: "Certificados ISO 2025-2028",
+    detail: "UNE-EN ISO 9001:2015 y UNE 66102 · PDF",
+    url: documents.certificados,
+  },
 ];
 
 function Calidad() {
